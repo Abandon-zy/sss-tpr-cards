@@ -30,6 +30,7 @@
     --shadow:0 10px 30px rgba(170,130,80,.10);
   }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden]{ display:none !important; }
   html{ scroll-behavior:smooth; }
   body{
     margin:0;
@@ -680,7 +681,7 @@ const SONGS = [
     tip:"唱到哪种动物就做对应动作 + 叫声；也可以反问宝宝：What does a cow say? 让他自己回答。",
     cmds:[
       ["Moo, moo!", "哞哞（奶牛）", "🐄 双手放头顶比牛角"],
-      ["Neigh, neigh!", "嘶嘶（马）", "🐴 双手拍腿，像小马踏步"],
+      ["Neigh, neigh!", "咴咴（马）", "🐴 双手拍腿，像小马踏步"],
       ["Oink, oink!", "哼哼（小猪）", "🐷 手指点点鼻头"],
       ["Baa, baa!", "咩咩（绵羊）", "🐑 手指在脸旁卷一卷"],
       ["Quack, quack!", "嘎嘎（鸭子）", "🦆 双手做鸭嘴，一开一合"],
@@ -710,7 +711,7 @@ const SONGS = [
       ["Over the hill and far away.", "翻过小山，越走越远。", "⛰️ 手搭额头，看向远处"],
       ["Quack, quack, quack, quack!", "嘎，嘎，嘎，嘎！", "🦆 手做鸭嘴，一开一合"],
       ["Only four little ducks came back.", "只有四只小鸭子回来了。", "4️⃣ 收起一根手指"],
-      ["Mother duck said 'Quack, quack, quack!'", "鸭妈妈说：嘎嘎嘎！", "🗣️ 大声学鸭叫"],
+      ["Mother duck said 'Quack, quack, quack, quack!'", "鸭妈妈说：嘎嘎嘎嘎！", "🗣️ 大声学鸭叫"],
       ["Come back!", "快回来！", "🙌 张开双臂招手"]
     ]
   },
@@ -934,10 +935,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 
 function hl(text, q){
-  const safe = esc(text);
-  if(!q) return safe;
+  const src = String(text);
+  if(!q) return esc(src);
   const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig");
-  return safe.replace(re, m => "<mark>" + m + "</mark>");
+  let out = "", last = 0, m;
+  while((m = re.exec(src))){
+    if(!m[0]){ re.lastIndex++; continue; }
+    out += esc(src.slice(last, m.index)) + "<mark>" + esc(m[0]) + "</mark>";
+    last = m.index + m[0].length;
+  }
+  return out + esc(src.slice(last));
 }
 
 const store = {
