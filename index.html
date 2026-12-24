@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFF9F1">
+<title>SSS 儿歌 TPR 点读卡 · Super Simple Songs 亲子动作指令</title>
+<meta name="description" content="36 首 Super Simple Songs 经典儿歌，248 条 TPR 亲子动作指令，点一下就能听英文发音，配中文释义和动作提示，每天 5 分钟陪宝宝边听边做动作。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SSS 儿歌 TPR 点读卡">
+<meta property="og:description" content="36 首 SSS 经典儿歌 · 248 条 TPR 动作指令，点一下就能听英文发音，陪宝宝边听边做动作。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SSS 点读卡">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --bg:#FFF9F1;
+    --ink:#2D2A26;
+    --muted:#7A7268;
+    --soft:#8C8174;
+    --card:#FFFFFF;
+    --line:#F0E6D8;
+    --brand:#FF7A59;
+    --brand2:#FFB23F;
+    --shadow:0 10px 30px rgba(170,130,80,.10);
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    background:
+      radial-gradient(900px 520px at 6% -8%, #FFE9C9 0%, transparent 60%),
+      radial-gradient(760px 520px at 100% 0%, #FFDAD0 0%, transparent 55%),
+      radial-gradient(820px 620px at 50% 112%, #D8F3EC 0%, transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  button, input, select{ font-family:inherit; }
+
+  /* ---------- WeChat hint ---------- */
+  .wx-tip{
+    display:none; align-items:center; gap:10px;
+    padding:10px 14px; background:#E9F9F0; border-bottom:1px solid #C8EEDB;
+    color:#1B7A4B; font-size:13px; line-height:1.5; position:relative; z-index:55;
+  }
+  .wx-tip.show{ display:flex; }
+  .wx-tip .txt{ flex:1; }
+  .wx-tip b{ font-weight:800; }
+  .wx-tip .close{
+    flex:none; border:none; background:#fff; color:#1B7A4B; width:26px; height:26px;
+    border-radius:50%; font-size:13px; cursor:pointer; line-height:1; padding:0;
+    box-shadow:0 1px 4px rgba(0,0,0,.08);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:38px 20px 24px; text-align:center; }
+  .hero-inner{ max-width:860px; margin:0 auto; }
+  .kicker{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,.85); border:1px solid var(--line);
+    color:#D9622F; font-size:12px; font-weight:800; letter-spacing:1.2px;
+    padding:6px 14px; border-radius:999px; box-shadow:var(--shadow);
+  }
+  h1{
+    font-size:clamp(26px,4.4vw,40px); font-weight:900; letter-spacing:-.5px;
+    line-height:1.18; margin:16px 0 10px;
+  }
+  h1 .hl{
+    background:linear-gradient(180deg, transparent 56%, #FFD86B 56%, #FFD86B 93%, transparent 93%);
+    padding:0 4px;
+  }
+  .lede{ margin:0 auto; max-width:640px; color:#5F574D; font-size:15px; line-height:1.75; }
+  .stats{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .stat{
+    background:rgba(255,255,255,.9); border:1px solid var(--line); border-radius:999px;
+    padding:7px 14px; font-size:13px; font-weight:700; color:#5F574D;
+  }
+  .stat b{ color:#E4572E; font-size:15px; margin-right:2px; }
+
+  /* ---------- Sticky toolbar ---------- */
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,249,241,.88);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(240,230,216,.85);
+  }
+  .tb-inner{ max-width:1160px; margin:0 auto; padding:10px 18px 6px; }
+  .tb-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .search{
+    flex:1 1 230px; min-width:180px; display:flex; align-items:center; gap:8px;
+    background:#fff; border:1.5px solid var(--line); border-radius:999px;
+    padding:0 14px; height:40px; transition:border-color .15s, box-shadow .15s;
+  }
+  .search:focus-within{ border-color:#FFB08F; box-shadow:0 0 0 4px rgba(255,122,89,.14); }
+  .search span{ font-size:14px; opacity:.7; }
+  .search input{
+    flex:1; min-width:0; border:none; outline:none; background:transparent;
+    font-size:14px; color:var(--ink); height:100%;
+  }
+  .search input::placeholder{ color:#B3A99B; }
+  .btn-ghost{
+    height:40px; padding:0 12px; border-radius:12px; border:1.5px solid var(--line);
+    background:#fff; font-size:13px; font-weight:700; color:#5F574D; cursor:pointer;
+    white-space:nowrap; transition:border-color .15s, background .15s;
+  }
+  .btn-ghost:hover{ border-color:#FFB08F; background:#FFFBF6; }
+  .btn-ghost:active{ transform:scale(.97); }
+  .rate{
+    display:flex; align-items:center; gap:2px; padding:3px; margin-left:auto;
+    background:#fff; border:1.5px solid var(--line); border-radius:999px;
+  }
+  .rate button{
+    border:none; background:transparent; border-radius:999px; padding:5px 10px;
+    font-size:12.5px; font-weight:700; color:var(--muted); cursor:pointer; white-space:nowrap;
+  }
+  .rate button.on{
+    background:linear-gradient(135deg,#FF7A59,#FFB23F); color:#fff;
+    box-shadow:0 3px 8px rgba(255,122,89,.3);
+  }
+  .chips{
+    display:flex; gap:8px; overflow-x:auto; padding:9px 0 3px;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chip{
+    flex:none; display:inline-flex; align-items:center; gap:5px;
+    padding:6px 12px; border-radius:999px; border:1.5px solid var(--line);
+    background:#fff; font-size:13px; font-weight:700; color:#5B5348; cursor:pointer;
+    white-space:nowrap; transition:border-color .15s, background .15s, color .15s;
+  }
+  .chip span{ font-size:11px; font-weight:600; color:#A69B8C; }
+  .chip:hover{ border-color:#EBC9A8; }
+  .chip.on{ background:#2D2A26; border-color:#2D2A26; color:#fff; }
+  .chip.on span{ color:rgba(255,255,255,.65); }
+
+  /* ---------- Main ---------- */
+  .wrap{ max-width:1160px; margin:0 auto; padding:18px 18px 96px; }
+  .tips{
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow); margin-bottom:16px; overflow:hidden;
+  }
+  .tips summary{
+    cursor:pointer; padding:14px 18px; font-weight:800; font-size:15px;
+    list-style:none; display:flex; align-items:center; gap:8px; user-select:none;
+  }
+  .tips summary::-webkit-details-marker{ display:none; }
+  .tips summary .hint{ font-size:12px; font-weight:600; color:var(--muted); }
+  .tips summary::after{ content:"▾"; margin-left:auto; color:var(--muted); transition:transform .2s; }
+  .tips[open] summary::after{ transform:rotate(180deg); }
+  .tips-body{ padding:0 18px 16px; }
+  .tips-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px; }
+  .tip-item{ background:#FFF9F1; border-radius:14px; padding:10px 12px; font-size:13px; line-height:1.6; color:#5F574D; }
+  .tip-item b{ display:block; font-size:13.5px; margin-bottom:2px; color:var(--ink); }
+  .tips-note{ font-size:12px; color:var(--muted); margin:12px 2px 0; line-height:1.65; }
+
+  .result-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin:2px 2px 12px; font-size:12.5px; color:var(--muted); font-weight:600;
+  }
+  .reset{
+    border:none; background:transparent; color:#E4572E; font-size:12.5px; font-weight:700;
+    cursor:pointer; padding:4px 6px; border-radius:8px;
+  }
+  .reset:hover{ background:#FFEDE5; }
+
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+    gap:18px; align-items:start;
+  }
+  .sec-head{
+    grid-column:1 / -1; display:flex; align-items:baseline; gap:8px;
+    font-size:18px; font-weight:900; margin:14px 2px 0; padding-left:10px;
+    border-left:5px solid var(--c); line-height:1.2;
+  }
+  .sec-head:first-child{ margin-top:0; }
+  .sec-head span{ font-size:12px; font-weight:600; color:var(--muted); }
+
+  /* ---------- Card ---------- */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    padding:18px 14px 12px; box-shadow:0 8px 24px rgba(160,120,70,.08);
+    position:relative; overflow:hidden;
+  }
+  .card::before{
+    content:""; position:absolute; left:0; top:0; right:0; height:5px;
+    background:linear-gradient(90deg, var(--c), transparent 88%); opacity:.85;
+  }
+  .card-head{ padding:2px 4px 0; }
+  .card-top{ display:flex; align-items:center; gap:12px; }
+  .emoji{
+    width:46px; height:46px; flex:none; border-radius:15px; background:var(--cs);
+    display:grid; place-items:center; font-size:24px; line-height:1;
+  }
+  .titles{ min-width:0; }
+  .title{ font-size:16.5px; font-weight:800; line-height:1.25; letter-spacing:-.2px; margin:0; }
+  .cn-title{ font-size:12.5px; color:var(--muted); margin:3px 0 0; font-weight:600; }
+  .card-tools{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin-top:10px; flex-wrap:wrap;
+  }
+  .badge{
+    font-size:11.5px; font-weight:800; color:var(--c); background:var(--cs);
+    padding:4px 9px; border-radius:999px; white-space:nowrap;
+  }
+  .links{ display:flex; gap:4px; font-size:11.5px; }
+  .links a{
+    color:var(--muted); text-decoration:none; font-weight:700;
+    padding:3px 7px; border-radius:8px; white-space:nowrap;
+  }
+  .links a:hover{ color:var(--ink); background:#F6EFE6; }
+  .tip{
+    margin:10px 0 0; font-size:12.5px; line-height:1.62; color:#6B6359;
+    background:#FFFBF5; border:1px dashed #EFE2D0; padding:8px 10px; border-radius:12px;
+  }
+  .play-all{
+    margin-top:10px; width:100%; display:flex; align-items:center; justify-content:center; gap:6px;
+    border:none; cursor:pointer; background:var(--cs); color:var(--c);
+    font-weight:800; font-size:13px; padding:9px 12px; border-radius:12px;
+    transition:transform .12s, filter .15s;
+  }
+  .play-all em{ font-style:normal; font-weight:600; font-size:11.5px; opacity:.8; }
+  .play-all:hover{ filter:brightness(.97); }
+  .play-all:active{ transform:scale(.985); }
+  .play-all.on{ background:var(--c); color:#fff; }
+
+  .cmds{ display:flex; flex-direction:column; gap:3px; margin-top:10px; }
+  .cmd{
+    display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left;
+    background:transparent; border:none; border-radius:14px; padding:8px;
+    cursor:pointer; color:inherit; transition:background .15s, box-shadow .15s, transform .08s;
+  }
+  .cmd:hover{ background:#FFF8F0; }
+  .cmd:active{ transform:scale(.99); }
+  .cmd:focus-visible{ outline:2px solid var(--c); outline-offset:1px; }
+  .play-ico{
+    flex:none; width:28px; height:28px; margin-top:1px; border-radius:50%;
+    background:var(--cs); color:var(--c); display:grid; place-items:center;
+    font-size:10px; line-height:1; transition:transform .12s, background .15s;
+  }
+  .cmd:hover .play-ico{ transform:scale(1.08); }
+  .cmd-body{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .en{ font-size:15px; font-weight:700; line-height:1.35; letter-spacing:-.1px; }
+  .sub{ display:flex; flex-wrap:wrap; gap:1px 8px; font-size:12px; line-height:1.55; color:var(--muted); }
+  .act{ color:var(--soft); }
+  .cmd.speaking{
+    background:var(--cs);
+    box-shadow:inset 0 0 0 1.5px var(--c);
+  }
+  .cmd.speaking .play-ico{ background:var(--c); color:#fff; animation:pulse 1s ease-in-out infinite; }
+  .cmd.speaking .en{ color:var(--c); }
+  .cmd.flash{ animation:flash 1.3s ease; }
+  @keyframes pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.16); } }
+  @keyframes flash{ 0%{ background:#FFE39A; } 100%{ background:transparent; } }
+  mark{ background:#FFE08A; color:inherit; border-radius:4px; padding:0 1px; }
+
+  .empty{ text-align:center; padding:56px 20px; color:var(--muted); }
+  .empty .big{ font-size:44px; line-height:1; margin-bottom:10px; }
+  .empty p{ margin:0 0 14px; font-size:14px; }
+  .empty .reset{ background:#FFEDE5; padding:8px 16px; border-radius:999px; }
+
+  footer{
+    max-width:1160px; margin:0 auto; padding:0 18px 110px;
+    text-align:center; color:#A69B8C; font-size:12px; line-height:1.8;
+  }
+
+  /* ---------- Floating ---------- */
+  .fab{
+    position:fixed; right:20px; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:60;
+    display:flex; align-items:center; gap:8px; border:none; cursor:pointer;
+    padding:13px 20px; border-radius:999px; font-size:14.5px; font-weight:800; color:#fff;
+    background:linear-gradient(135deg,#FF7A59,#FFB23F);
+    box-shadow:0 10px 26px rgba(255,122,89,.42);
+    transition:transform .12s, box-shadow .15s;
+  }
+  .fab:hover{ transform:translateY(-1px); box-shadow:0 14px 30px rgba(255,122,89,.5); }
+  .fab:active{ transform:scale(.97); }
+  .toast{
+    position:fixed; left:50%; bottom:92px; transform:translate(-50%,16px);
+    background:#2D2A26; color:#fff; font-size:13px; padding:10px 16px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:opacity .22s, transform .22s; z-index:70;
+    max-width:min(90vw,520px); text-align:center; box-shadow:0 10px 26px rgba(0,0,0,.18);
+  }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:720px){
+    .hero{ padding:26px 16px 18px; }
+    .tb-inner{ padding:8px 12px 4px; }
+    .search{ flex:1 1 100%; }
+    .rate{ margin-left:auto; }
+    .wrap{ padding:14px 12px 96px; }
+    .grid{ grid-template-columns:1fr; gap:14px; }
+    .card{ padding:16px 10px 10px; border-radius:20px; }
+    .fab{ right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); padding:12px 16px; font-size:13.5px; }
+    footer{ padding-bottom:120px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    *, *::before, *::after{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="wxTip" class="wx-tip" role="note">
+  <span class="txt">💬 在微信里使用：点右上角 <b>···</b> 可「收藏」或「浮窗」，下次打开更方便</span>
+  <button id="wxTipClose" class="close" type="button" aria-label="关闭提示">✕</button>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">✨ SUPER SIMPLE SONGS · TPR 点读卡</div>
+    <h1>SSS 儿歌 <span class="hl">TPR 指令</span> 点读卡</h1>
+    <p class="lede">点一下英文指令就能听发音，配上中文释义和动作提示。每天 5 分钟，边听边做动作，陪宝宝把英语「动」起来。</p>
+    <div class="stats">
+      <span class="stat"><b id="statSongs">36</b>首经典儿歌</span>
+      <span class="stat"><b id="statCmds">0</b>条 TPR 指令</span>
+      <span class="stat">⏱ 每天 5–10 分钟</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <div class="tb-inner">
+    <div class="tb-row">
+      <label class="search">
+        <span aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="搜索歌曲或指令：clap / 拍手 / 动物 …" autocomplete="off" aria-label="搜索歌曲或指令">
+      </label>
+      <button id="testVoice" class="btn-ghost" type="button" title="试听当前发音">🔈 试听</button>
+      <div class="rate" role="group" aria-label="朗读速度">
+        <button type="button" data-rate="0.7">🐢 慢</button>
+        <button type="button" data-rate="0.9">🚶 适中</button>
+        <button type="button" data-rate="1.1">🐇 快</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <details class="tips">
+    <summary>💡 家长陪玩小贴士 <span class="hint">点开看 · TPR 三步法</span></summary>
+    <div class="tips-body">
+      <div class="tips-grid">
+        <div class="tip-item"><b>① 三步陪玩法</b>家长边说边做 → 宝宝听指令做动作 → 宝宝试着自己说。说的时候慢一点，动作夸张一点。</div>
+        <div class="tip-item"><b>② 不逐句翻译</b>先用动作、表情和语气让宝宝自己猜意思；实在不懂，再轻轻说一句中文。</div>
+        <div class="tip-item"><b>③ 少量多次</b>每次 5–10 分钟就够，跟着宝宝的兴趣走。做对了就击掌、抱一抱。</div>
+        <div class="tip-item"><b>④ 生活里复用</b>洗手时说 “Wash your hands.”，收拾时说 “Clean up!”，让指令活起来。</div>
+        <div class="tip-item"><b>⑤ 允许沉默期</b>宝宝只看不做也没关系，多重复几天，他会突然给你惊喜。</div>
+        <div class="tip-item"><b>⑥ 配合原曲</b>先用点读卡学会动作，再放 SSS 原曲一起唱，效果翻倍；卡片上的「B站 / YouTube」可直接搜原曲。</div>
+      </div>
+      <p class="tips-note">小说明：指令根据 Super Simple Songs 原曲核心歌词与常见亲子玩法改编，方便点读互动，具体歌词以原曲为准；动作提示里标注「亲子加项」的是延伸玩法。点「▶ 整首连播」可连续听完整首歌的指令，点右下角「🎲 随机抽一条」和宝宝玩听指令做动作的游戏。<br>发音说明：点读优先使用在线英语语音（需要联网），加载失败时会自动改用系统英文语音；断网状态下声音可能不如在线发音标准。</p>
+    </div>
+  </details>
+
+  <div class="result-bar">
+    <span id="resultInfo"></span>
+    <button id="resetBtn" class="reset" type="button" data-reset hidden>清除筛选</button>
+  </div>
+
+  <main id="songs" class="grid" aria-live="polite"></main>
+
+  <div id="empty" class="empty" hidden>
+    <div class="big" aria-hidden="true">🔍</div>
+    <p>没有找到匹配的歌曲或指令，换个关键词试试？</p>
+    <button class="reset" type="button" data-reset>清除筛选，看全部</button>
+  </div>
+</div>
+
+<footer>
+  <p>SSS 儿歌 TPR 点读卡 · 发音优先使用在线英语语音（需联网），失败时自动回退到浏览器语音合成。推荐使用 Chrome / Edge / Safari 打开。<br>
+  如果点读没有声音，请检查网络连接，或点「🔈 试听」排查；离线时可安装系统英文语音作为备用。</p>
+</footer>
+
+<button id="randomBtn" class="fab" type="button" title="随机抽一条指令，和宝宝一起做">🎲 <span>随机抽一条</span></button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px;color:#E4572E">这个页面需要开启 JavaScript 才能点读哦。</p></noscript>
+
+<script>
+"use strict";
+
+/* =========================================================
+   分类
+   ========================================================= */
+const CATS = [
+  { id:"warm",    name:"热身问好", icon:"👋", color:"#E4572E", soft:"#FFEEE7" },
+  { id:"body",    name:"身体部位", icon:"🙆", color:"#0B8A7C", soft:"#E4F6F3" },
+  { id:"move",    name:"动作律动", icon:"🏃", color:"#B26B00", soft:"#FFF3D9" },
+  { id:"animal",  name:"动物朋友", icon:"🐘", color:"#2E8B3D", soft:"#E7F6E9" },
+  { id:"daily",   name:"生活日常", icon:"🍌", color:"#C23B7F", soft:"#FDEAF3" },
+  { id:"concept", name:"数字颜色", icon:"🔢", color:"#4B5BD6", soft:"#ECEFFD" },
+  { id:"season",  name:"节日主题", icon:"🎃", color:"#7A45C9", soft:"#F2EAFD" }
+];
+const CATMAP = {};
+CATS.forEach(c => { CATMAP[c.id] = c; });
+
+/* =========================================================
+   歌曲 & TPR 指令
+   每条指令：[英文指令, 中文意思, 动作提示]
+   ========================================================= */
+const SONGS = [
+  /* ---------------- 热身问好 ---------------- */
+  {
+    id:"hello-hello", cat:"warm", emoji:"👋",
+    title:"Hello Hello!", cn:"你好，你好！",
+    tip:"SSS 最经典的见面歌。每唱一句就等宝宝做动作，最后一句 Hello! 要大声挥手回应。",
+    cmds:[
+      ["Can you clap your hands?", "你能拍拍手吗？", "👏 双手拍两下，等宝宝跟着拍"],
+      ["Can you stamp your feet?", "你能跺跺脚吗？", "🦶 原地用力跺跺脚（stamp 就是跺脚）"],
+      ["Can you stretch up high?", "你能举得高高的吗？", "🙆 踮起脚，双手举到最高"],
+      ["Can you touch your toes?", "你能摸到脚趾吗？", "🦶 弯下腰，双手去摸脚趾"],
+      ["Can you turn around?", "你能转个圈吗？", "🔄 原地转一圈"],
+      ["Can you say 'Hello'?", "你能说你好吗？", "🗣️ 挥挥手，大声说 Hello!"],
+      ["Hello!", "你好！", "👋 挥挥手打招呼"]
+    ]
+  },
+  {
+    id:"bye-bye-goodbye", cat:"warm", emoji:"🤚",
+    title:"Bye Bye Goodbye", cn:"再见，再见",
+    tip:"结束游戏或出门时用。等宝宝真的拍完手、跺完脚，再唱下一句。",
+    cmds:[
+      ["Bye bye, goodbye!", "再见啦！", "👋 挥挥手"],
+      ["I can clap my hands.", "我会拍拍手。", "👏 拍拍手"],
+      ["I can stamp my feet.", "我会跺跺脚。", "🦶 跺跺脚"],
+      ["Wave goodbye!", "挥挥手说再见。", "👋 手掌左右摇一摇（亲子加项）"],
+      ["Blow a kiss!", "送个飞吻吧。", "😘 手放嘴边再轻轻吹出去（亲子加项）"]
+    ]
+  },
+  {
+    id:"make-a-circle", cat:"warm", emoji:"⭕",
+    title:"Make a Circle", cn:"围个圆圈",
+    tip:"家里人一起围圈玩最好；只有你和宝宝时，就用手臂画「隐形大圆」，或者抱在一起变成「小圆」。",
+    cmds:[
+      ["Make a circle, big, big, big!", "围个圆，大、大、大！", "⭕ 双臂张开画到最大"],
+      ["Small, small, small!", "小、小、小！", "🤏 双手慢慢合拢缩小"],
+      ["Round and round!", "转呀转！", "🔄 原地转圈或双手绕圈"],
+      ["Hello, hello, hello!", "你好，你好，你好！", "👋 挥挥手打招呼"],
+      ["Up, up, up!", "向上、向上、向上！", "🆙 双手高举"],
+      ["Down, down, down!", "向下、向下、向下！", "⬇️ 蹲下来，手放低"],
+      ["Now sit down.", "现在坐下来。", "🪑 盘腿坐好，拍拍地板"]
+    ]
+  },
+  {
+    id:"clean-up", cat:"warm", emoji:"🧸",
+    title:"Clean Up Song", cn:"收拾歌",
+    tip:"收拾玩具时唱。唱到 Pick up your toys 就真的让宝宝捡一样玩具，边收边学最有效。",
+    cmds:[
+      ["Clean up, clean up!", "收拾啦，收拾啦！", "🧹 拍两下手，准备开动"],
+      ["Everybody, let's clean up!", "大家一起收拾吧！", "🙌 张开双手召唤家人"],
+      ["Put your things away.", "把你的东西收好。", "🧺 把东西放回原处"],
+      ["Pick up your toys.", "捡起你的玩具。", "🧸 弯腰捡起玩具"],
+      ["Pick up your books.", "捡起你的书。", "📚 把书摞好放回书架"],
+      ["Pick up your shoes.", "捡起你的鞋子。", "👟 把鞋子摆整齐"],
+      ["Good job!", "干得漂亮！", "👍 和宝宝击个掌"]
+    ]
+  },
+
+  /* ---------------- 身体部位 ---------------- */
+  {
+    id:"head-shoulders", cat:"body", emoji:"🙆",
+    title:"Head Shoulders Knees & Toes", cn:"头、肩膀、膝盖、脚趾",
+    tip:"先慢速玩两遍，再唱 One more time! 加速一遍，最后来个「超快挑战」，宝宝会笑到停不下来。",
+    cmds:[
+      ["Touch your head.", "摸摸头。", "🙂 双手轻轻放在头顶"],
+      ["Touch your shoulders.", "摸摸肩膀。", "🤷 双手拍拍两边肩膀"],
+      ["Touch your knees.", "摸摸膝盖。", "🦵 弯弯腰，拍拍膝盖"],
+      ["Touch your toes.", "摸摸脚趾。", "🦶 弯腰向下摸脚趾"],
+      ["Touch your eyes.", "摸摸眼睛。", "👀 指指眼睛"],
+      ["Touch your ears.", "摸摸耳朵。", "👂 拉拉小耳朵"],
+      ["Touch your mouth.", "摸摸嘴巴。", "👄 指指嘴巴"],
+      ["Touch your nose.", "摸摸鼻子。", "👃 点点鼻尖"],
+      ["One more time!", "再来一遍！", "🔁 回到开头，可以越唱越快"]
+    ]
+  },
+  {
+    id:"one-little-finger", cat:"body", emoji:"☝️",
+    title:"One Little Finger", cn:"一根小手指",
+    tip:"先指着自己示范，再拉起宝宝的小手一起指；说到 Put it on your... 时，轻轻点一点宝宝对应的部位。",
+    cmds:[
+      ["Point your finger up.", "手指指向上。", "☝️ 举起食指指向上方"],
+      ["Point your finger down.", "手指指向下。", "👇 食指指向地面"],
+      ["Tap, tap, tap!", "点一点，点一点！", "👆 食指轻轻点三下"],
+      ["Put it on your head.", "放到头上。", "🙂 食指轻点头顶"],
+      ["Put it on your nose.", "放到鼻子上。", "👃 食指点点鼻子"],
+      ["Put it on your chin.", "放到下巴上。", "😁 食指点点下巴"],
+      ["Put it on your arm.", "放到手臂上。", "💪 点点小手臂"],
+      ["Put it on your leg.", "放到腿上。", "🦵 点点小腿"],
+      ["Put it on your foot.", "放到脚上。", "🦶 点点小脚丫"]
+    ]
+  },
+  {
+    id:"open-shut-them", cat:"body", emoji:"🖐️",
+    title:"Open Shut Them", cn:"打开，合上",
+    tip:"这是一首「反义词」歌：开/合、大/小、请/不客气、快/慢、大声/安静。每个词都用夸张动作演出来。",
+    cmds:[
+      ["Open shut them.", "张开，合上。", "🖐️ 张开双手 → 握拳，重复几次"],
+      ["Give a little clap.", "轻轻拍拍手。", "👏 拍三下手"],
+      ["Put them in your lap.", "把手放到腿上。", "🧘 双手平放在大腿上"],
+      ["Big and small.", "大和小。", "🐘 双臂张到最大 → 🤏 缩到最小"],
+      ["Please. No, thank you.", "请。不用，谢谢。", "🙏 双手合十说 please → 摆摆手说 no, thank you"],
+      ["Fast and slow.", "快和慢。", "🐇 快速拍手 → 🐢 慢慢拍手"],
+      ["Loud and quiet. Shh!", "大声和安静。嘘——", "📢 大声说 → 🤫 小声说"],
+      ["Peek-a-boo!", "躲猫猫！", "🙈 双手捂眼睛，再突然打开"]
+    ]
+  },
+  {
+    id:"bath-song", cat:"body", emoji:"🛁",
+    title:"The Bath Song", cn:"洗澡歌",
+    tip:"洗澡时玩最合适！准备一块小毛巾或泡泡，唱到哪个部位就洗哪里，宝宝会乖乖配合洗澡。",
+    cmds:[
+      ["Can you wash your hair?", "你会洗头发吗？", "🧼 双手搓搓头顶"],
+      ["I can wash my hair.", "我会洗头发。", "🧼 宝宝自己搓搓头"],
+      ["Wash your feet.", "洗洗小脚。", "🦶 搓搓脚丫"],
+      ["Wash your face.", "洗洗脸。", "🧽 小手在脸上画圈"],
+      ["Wash your knees.", "洗洗膝盖。", "🦵 搓搓膝盖"],
+      ["Wash your shoulders.", "洗洗肩膀。", "🤷 搓搓肩膀"],
+      ["Wash your toes.", "洗洗脚趾。", "🦶 挨个点点脚趾"],
+      ["Wash your hands.", "洗洗手。", "🙌 搓搓小手"],
+      ["Wash your nose.", "洗洗鼻子。", "👃 点点小鼻子"]
+    ]
+  },
+
+  /* ---------------- 动作律动 ---------------- */
+  {
+    id:"walking-walking", cat:"move", emoji:"🚶",
+    title:"Walking Walking", cn:"走一走，跳一跳",
+    tip:"动作切换要快，说到 Now we stop! 就定格成木头人，宝宝最喜欢看爸爸妈妈突然停住的样子。",
+    cmds:[
+      ["Walking, walking.", "走呀走。", "🚶 原地踏步"],
+      ["Hop, hop, hop.", "单脚跳，跳，跳。", "🐰 单脚蹦三下"],
+      ["Running, running, running.", "跑呀跑。", "🏃 原地小跑"],
+      ["Now we stop!", "现在停！", "✋ 定住不动，像木头人"],
+      ["Tiptoe, tiptoe.", "踮脚尖，踮脚尖。", "🤫 踮起脚尖悄悄走"],
+      ["Jump, jump, jump.", "双脚跳，跳，跳。", "🦘 双脚离地跳三下"],
+      ["Swimming, swimming, swimming.", "游呀游。", "🏊 手臂划水，身体左右摆"],
+      ["Sleep.", "睡觉。", "😴 蹲下，双手合十贴脸"],
+      ["Wake up!", "醒醒！", "🌞 伸个大懒腰站起来"]
+    ]
+  },
+  {
+    id:"if-youre-happy", cat:"move", emoji:"😄",
+    title:"If You're Happy", cn:"如果感到幸福",
+    tip:"SSS 版本对应四种情绪：开心、生气、害怕、困。借指令教宝宝认识情绪，全家一起夸张表演。",
+    cmds:[
+      ["If you're happy, clap your hands.", "如果开心，你就拍拍手。", "😄 笑着拍手三下"],
+      ["If you're angry, stomp your feet.", "如果生气，你就跺跺脚。", "😠 皱皱眉 + 跺脚三下"],
+      ["If you're scared, say 'Oh no!'", "如果害怕，就说 Oh no!", "😱 抱紧自己，夸张地说 Oh no!"],
+      ["If you're sleepy, take a nap.", "如果困了，就睡个觉。", "😴 打哈欠，假装睡觉"],
+      ["Clap your hands!", "拍拍手！", "👏 回到开心，一起拍手"]
+    ]
+  },
+  {
+    id:"walking-in-the-jungle", cat:"move", emoji:"🌴",
+    title:"Walking in the Jungle", cn:"在丛林里走",
+    tip:"每段换一种动作；说到 Stop. Listen. 时全家屏住呼吸安静两秒，戏剧感拉满。",
+    cmds:[
+      ["Walking in the jungle.", "在丛林里走。", "🚶 原地踏步"],
+      ["Let's stomp.", "我们一起跺脚。", "🐘 重重地跺脚"],
+      ["Let's jump.", "我们一起跳。", "🦘 双脚向上跳"],
+      ["Let's skip.", "我们一起蹦跳。", "🤸 边跳边向前，像小马一样"],
+      ["One step, two steps, three steps forward.", "一步、两步、三步向前。", "👣 向前走三步"],
+      ["Three steps back.", "三步向后。", "👣 向后退三步"],
+      ["Stop. Listen. What's that?", "停！听！那是什么？", "✋ 停住，手搭耳朵仔细听"],
+      ["We're not afraid!", "我们不害怕！", "💪 叉腰挺胸，大声说"],
+      ["Run!", "快跑！", "🏃 原地快跑"]
+    ]
+  },
+  {
+    id:"the-pinocchio", cat:"move", emoji:"🤥",
+    title:"The Pinocchio", cn:"匹诺曹",
+    tip:"指令一个接一个累加，非常考验记忆。故意做错方向让宝宝来纠正你，他会特别有成就感。",
+    cmds:[
+      ["Right arm!", "右臂！", "💪 伸出右手臂"],
+      ["Left arm!", "左臂！", "💪 伸出左手臂"],
+      ["Right leg!", "右腿！", "🦵 抬起右腿"],
+      ["Left leg!", "左腿！", "🦵 抬起左腿"],
+      ["Chin up!", "抬起头！", "😎 下巴抬高，看天花板"],
+      ["Turn around!", "转个圈！", "🔄 原地转一圈"],
+      ["Sit down!", "坐下！", "🪑 正好坐下休息"],
+      ["Hey!", "嘿！", "🙌 双手举高喊一声 Hey!"]
+    ]
+  },
+  {
+    id:"wheels-on-the-bus", cat:"move", emoji:"🚌",
+    title:"The Wheels on the Bus", cn:"车轮转呀转",
+    tip:"可以拿身体当「巴士」：宝宝坐在你腿上，边唱边带着他晃；Shh 的时候大家一起安静下来。",
+    cmds:[
+      ["The wheels go round and round.", "车轮转呀转。", "🔄 双手握拳在胸前互相绕圈"],
+      ["Open and shut.", "车门开了又关。", "🚪 双臂向前伸开再合上"],
+      ["Swish, swish, swish.", "刷，刷，刷。", "🪟 双臂左右摆动，像雨刷"],
+      ["Beep, beep, beep.", "嘀，嘀，嘀。", "📢 假装按喇叭三下"],
+      ["Up and down.", "上上下下。", "↕️ 双手举高再放下"],
+      ["Wah, wah, wah.", "哇哇哇（宝宝哭了）。", "😭 假装小宝宝哭"],
+      ["Shh, shh, shh.", "嘘，嘘，嘘。", "🤫 食指放嘴边，安静下来"]
+    ]
+  },
+  {
+    id:"row-row-your-boat", cat:"move", emoji:"🚣",
+    title:"Row Row Row Your Boat", cn:"划呀划小船",
+    tip:"和宝宝面对面坐下、手拉手，像划船一样一起前后摇；Dream 那句放慢节奏、轻声唱。",
+    cmds:[
+      ["Row, row, row your boat.", "划呀划，划小船。", "🚣 双手做划船动作"],
+      ["Gently down the stream.", "慢慢地顺流而下。", "🌊 身体轻轻前后摇"],
+      ["Merrily, merrily, merrily, merrily.", "开开心心，开开心心。", "😄 边摇边笑"],
+      ["Life is but a dream.", "生活就像一场美梦。", "😴 双手合十贴在脸侧"],
+      ["Rock side to side.", "左右摇一摇。", "⛵ 坐稳，左右摇身体（亲子加项）"]
+    ]
+  },
+  {
+    id:"itsy-bitsy-spider", cat:"move", emoji:"🕷️",
+    title:"The Itsy Bitsy Spider", cn:"小蜘蛛",
+    tip:"用手指演完整首歌：爬到高处 → 下雨 → 太阳出来 → 雨干了 → 再爬一次。手指动作对精细动作特别好。",
+    cmds:[
+      ["Climb up the waterspout.", "爬上水管。", "🕷️ 食指和中指交替向上「爬」"],
+      ["Down comes the rain.", "下雨了。", "🌧️ 十指抖动，从上往下落"],
+      ["Wash the spider out.", "把蜘蛛冲走了。", "💦 双手向下扫一扫"],
+      ["Out comes the sun.", "太阳出来了。", "☀️ 双臂在头顶画一个大圆"],
+      ["Dries up all the rain.", "把雨水晒干了。", "🌈 双手轻轻抖干"],
+      ["Climb up again.", "小蜘蛛又爬上去了。", "🕷️ 手指再爬一次"]
+    ]
+  },
+  {
+    id:"twinkle-twinkle", cat:"move", emoji:"⭐",
+    title:"Twinkle Twinkle Little Star", cn:"一闪一闪小星星",
+    tip:"舒缓的睡前动作歌：手指一开一合像星星眨眼，说到 high 就把手举到最高，最后轻轻收尾。",
+    cmds:[
+      ["Twinkle, twinkle, little star.", "一闪一闪小星星。", "✨ 手指一开一合，像星星眨眼"],
+      ["Up above the world so high.", "高高挂在天空上。", "🌌 双手举到最高"],
+      ["Like a diamond in the sky.", "像钻石一样闪亮。", "💎 两手比出菱形"],
+      ["How I wonder what you are.", "我多想知道你是什么。", "🤔 手托下巴，抬头看天"]
+    ]
+  },
+
+  /* ---------------- 动物朋友 ---------------- */
+  {
+    id:"baby-shark", cat:"animal", emoji:"🦈",
+    title:"Baby Shark", cn:"鲨鱼宝宝",
+    tip:"每个「鲨鱼」用不同大小的动作和声音：宝宝最小、爸爸最大。最后 Swim away 一起满屋跑。",
+    cmds:[
+      ["Baby shark!", "鲨鱼宝宝！", "🦈 双手合十当鱼鳍，快快摆动"],
+      ["Mama shark!", "鲨鱼妈妈！", "🦈 鱼鳍摆大一点"],
+      ["Papa shark!", "鲨鱼爸爸！", "🦈 张开大嘴，声音变粗"],
+      ["Grandma shark!", "鲨鱼奶奶！", "👵 慢慢摆动手臂"],
+      ["Grandpa shark!", "鲨鱼爷爷！", "👴 扶着腰慢慢摆"],
+      ["Hungry sharks!", "饿肚子的鲨鱼！", "😋 揉揉肚子，张嘴啊呜"],
+      ["Little fish!", "小鱼来了！", "🐠 双手在身体两侧快速摆动"],
+      ["Swim away!", "快游走！", "🏊 手臂划水往后退"],
+      ["Swim faster!", "游快点！", "🏊 加速划水"],
+      ["Safe at last!", "终于安全啦！", "😮‍💨 拍拍胸口松一口气"],
+      ["Bye bye sharks!", "鲨鱼再见！", "👋 挥挥手"]
+    ]
+  },
+  {
+    id:"five-little-monkeys", cat:"animal", emoji:"🐵",
+    title:"Five Little Monkeys", cn:"五只小猴子",
+    tip:"伸出五根手指从 5 倒数到 1；bumped his head 时摸摸头，call the doctor 时假装打电话。",
+    cmds:[
+      ["Five little monkeys jumping on the bed.", "五只小猴子在床上跳。", "🐵 伸出五根手指 + 原地蹦跳"],
+      ["One fell off.", "一只掉了下来。", "🙀 假装从床上滚下去"],
+      ["Bumped his head.", "撞到了头。", "🤕 摸摸头，哎哟一声"],
+      ["Mama called the doctor.", "妈妈打电话给医生。", "📞 手放耳边假装打电话"],
+      ["The doctor said: No more monkeys jumping on the bed!", "医生说：不许再在床上跳啦！", "🙅 摇摇食指，语气夸张"],
+      ["Count down: four, three, two, one!", "倒数：四、三、二、一！", "🖐️ 每轮收起一根手指"]
+    ]
+  },
+  {
+    id:"old-macdonald", cat:"animal", emoji:"🐄",
+    title:"Old MacDonald Had a Farm", cn:"老麦克唐纳有个农场",
+    tip:"唱到哪种动物就做对应动作 + 叫声；也可以反问宝宝：What does a cow say? 让他自己回答。",
+    cmds:[
+      ["Moo, moo!", "哞哞（奶牛）", "🐄 双手放头顶比牛角"],
+      ["Neigh, neigh!", "嘶嘶（马）", "🐴 双手拍腿，像小马踏步"],
+      ["Oink, oink!", "哼哼（小猪）", "🐷 手指点点鼻头"],
+      ["Baa, baa!", "咩咩（绵羊）", "🐑 手指在脸旁卷一卷"],
+      ["Quack, quack!", "嘎嘎（鸭子）", "🦆 双手做鸭嘴，一开一合"],
+      ["Cock-a-doodle-doo!", "喔喔喔（公鸡）", "🐓 手放头顶当鸡冠，仰头打鸣"]
+    ]
+  },
+  {
+    id:"lets-go-to-the-zoo", cat:"animal", emoji:"🦁",
+    title:"Let's Go to the Zoo", cn:"我们去动物园",
+    tip:"每种动物都用自己的身体去「演」：大象跺脚、袋鼠跳、猴子摆、企鹅摇……最后像动物一样跳舞。",
+    cmds:[
+      ["Stomp like an elephant.", "像大象一样跺脚。", "🐘 身体前倾，重重跺脚"],
+      ["Jump like a kangaroo.", "像袋鼠一样跳。", "🦘 双手放胸前，双脚跳"],
+      ["Swing like a monkey.", "像猴子一样摆。", "🐒 手臂伸长，左右摆"],
+      ["Waddle like a penguin.", "像企鹅一样走。", "🐧 手贴身侧，左右摇摆走"],
+      ["Slither like a snake.", "像蛇一样扭。", "🐍 贴地扭动身体"],
+      ["Swim like a polar bear.", "像北极熊一样游。", "🐻‍❄️ 趴下做游泳动作"],
+      ["Dance like the animals.", "像动物们一样跳舞。", "💃 自由扭动跳舞"]
+    ]
+  },
+  {
+    id:"five-little-ducks", cat:"animal", emoji:"🦆",
+    title:"Five Little Ducks", cn:"五只小鸭子",
+    tip:"伸出手指演小鸭子，说 Quack 时宝宝跟着学；最后 Come back 时张开双臂把宝宝抱回来。",
+    cmds:[
+      ["Five little ducks went out one day.", "五只小鸭子出门了。", "🖐️ 伸出五根手指，摇摇摆摆走"],
+      ["Over the hill and far away.", "翻过小山，越走越远。", "⛰️ 手搭额头，看向远处"],
+      ["Quack, quack, quack, quack!", "嘎，嘎，嘎，嘎！", "🦆 手做鸭嘴，一开一合"],
+      ["Only four little ducks came back.", "只有四只小鸭子回来了。", "4️⃣ 收起一根手指"],
+      ["Mother duck said 'Quack, quack, quack!'", "鸭妈妈说：嘎嘎嘎！", "🗣️ 大声学鸭叫"],
+      ["Come back!", "快回来！", "🙌 张开双臂招手"]
+    ]
+  },
+  {
+    id:"i-have-a-pet", cat:"animal", emoji:"🐶",
+    title:"I Have A Pet", cn:"我有一只宠物",
+    tip:"每种动物配上手偶式动作和叫声：狗耳朵、猫胡须、老鼠小爪……最后狮子吼一声吓大家一跳。",
+    cmds:[
+      ["Do you have a pet?", "你有宠物吗？", "🤔 指指宝宝，做询问的表情"],
+      ["Yes, I do!", "有！", "🙋 高举小手"],
+      ["Woof, woof! (dog)", "汪汪（小狗）", "🐶 双手当狗耳朵"],
+      ["Meow, meow! (cat)", "喵喵（小猫）", "🐱 手指在脸旁画胡须"],
+      ["Squeak, squeak! (mouse)", "吱吱（小老鼠）", "🐭 双手缩成小爪，悄悄动"],
+      ["Tweet, tweet! (bird)", "啾啾（小鸟）", "🐦 双臂当翅膀扇一扇"],
+      ["Glub, glub! (fish)", "咕噜咕噜（小鱼）", "🐟 双手合十游一游"],
+      ["Roar, roar! (lion)", "吼吼（狮子）", "🦁 张大嘴吼，做狮子爪"],
+      ["I love my pet!", "我爱我的宠物！", "❤️ 抱住自己或玩偶"]
+    ]
+  },
+
+  /* ---------------- 生活日常 ---------------- */
+  {
+    id:"are-you-hungry", cat:"daily", emoji:"🍌",
+    title:"Are You Hungry?", cn:"你饿了吗？",
+    tip:"吃饭前或吃水果时玩：点读一句，宝宝做「吃」的动作；唱到 I'm full! 就拍拍小肚子。",
+    cmds:[
+      ["Are you hungry?", "你饿了吗？", "🤔 揉揉肚子，挑眉问"],
+      ["Yes, I am!", "是的，我饿了！", "🙋 点头，摸摸肚子"],
+      ["Mmm, a banana!", "哇，香蕉！", "🍌 深吸一口气闻一闻"],
+      ["Mmm, an apple!", "哇，苹果！", "🍎 假装捧着苹果"],
+      ["Mmm, grapes!", "哇，葡萄！", "🍇 捏一颗放进嘴里"],
+      ["Mmm, watermelon!", "哇，西瓜！", "🍉 双手捧一大块"],
+      ["Yum, yum, yum!", "真好吃！", "😋 大口咀嚼"],
+      ["I'm full!", "我吃饱了！", "🫃 摸摸圆滚滚的小肚子"]
+    ]
+  },
+  {
+    id:"broccoli-ice-cream", cat:"daily", emoji:"🥦",
+    title:"Do You Like Broccoli Ice Cream?", cn:"你喜欢西兰花冰淇淋吗？",
+    tip:"经典「黑暗料理」歌。说正常食物竖大拇指，说奇怪组合就皱眉摇头，宝宝会一边喊 Yucky 一边笑。",
+    cmds:[
+      ["Do you like broccoli?", "你喜欢西兰花吗？", "🥦 竖起大拇指"],
+      ["Yes, I do!", "喜欢！", "👍 用力点头"],
+      ["Do you like ice cream?", "你喜欢冰淇淋吗？", "🍦 舔舔嘴唇"],
+      ["Do you like broccoli ice cream?", "你喜欢西兰花冰淇淋吗？", "🤨 挑眉，做出疑惑表情"],
+      ["No, I don't!", "不，我不喜欢！", "👎 摇头摆手"],
+      ["Yucky!", "难吃！", "🤢 吐舌头做鬼脸"],
+      ["Yum, yum!", "真好吃！", "😋 摸摸肚子"]
+    ]
+  },
+  {
+    id:"rain-rain-go-away", cat:"daily", emoji:"🌧️",
+    title:"Rain Rain Go Away", cn:"雨雨快走开",
+    tip:"下雨天在家玩！手指当雨滴，说到谁就指指哪位家人，最后全家人一起 play。",
+    cmds:[
+      ["Rain, rain, go away.", "雨啊雨，快走开。", "🌧️ 十指抖动像下雨，然后挥手赶走"],
+      ["Come again another day.", "改天再来吧。", "👋 摇摇手"],
+      ["Daddy wants to play.", "爸爸想出去玩。", "🙋 指指爸爸，做出想玩的表情"],
+      ["Mommy wants to play.", "妈妈想出去玩。", "🙋 指指妈妈"],
+      ["Brother wants to play.", "哥哥想出去玩。", "🧒 指指哥哥"],
+      ["Sister wants to play.", "姐姐想出去玩。", "👧 指指姐姐"],
+      ["Baby wants to play.", "宝宝想出去玩。", "👶 指指宝宝"],
+      ["All the family wants to play.", "全家人都想出去玩。", "👨‍👩‍👧‍👦 张开双臂抱住全家"],
+      ["Rain, rain, go away!", "雨啊雨，快走开！", "🌧️ 再赶一次雨"]
+    ]
+  },
+  {
+    id:"mr-golden-sun", cat:"daily", emoji:"☀️",
+    title:"Mr. Golden Sun", cn:"太阳公公",
+    tip:"起床或晴天出门前玩。用双手做大太阳，说到 hiding 就躲到双手后面，come out 再突然冒出来。",
+    cmds:[
+      ["Mr. Golden Sun, please shine down on me.", "太阳公公，请照照我吧。", "☀️ 双臂举高，画一个大圆"],
+      ["Hiding behind a tree.", "躲在大树后面。", "🌳 双手捂脸，偷看"],
+      ["Come out, come out!", "快出来，快出来！", "🙌 双手突然张开"],
+      ["Please come out so we can play with you.", "请出来和我们一起玩吧。", "🤸 蹦一蹦，招招手"],
+      ["Shine, shine, shine!", "照呀照，照呀照！", "✨ 手指像阳光一样散开"]
+    ]
+  },
+  {
+    id:"skidamarink", cat:"daily", emoji:"❤️",
+    title:"Skidamarink", cn:"爱你爱你",
+    tip:"睡前「表白歌」。边唱边用手指做动作，最后给彼此一个大大的拥抱和飞吻。",
+    cmds:[
+      ["Skidamarink a dink a dink.", "啾啾啾～", "🫰 两只手手指尖轻轻相碰"],
+      ["Skidamarink a doo.", "爱你哟～", "👐 双手在胸前打开"],
+      ["I love you!", "我爱你！", "❤️ 双手比心，送给对方"],
+      ["In the morning.", "在早上。", "🌅 伸个大懒腰"],
+      ["In the afternoon.", "在下午。", "☀️ 开心地转个圈"],
+      ["In the evening.", "在傍晚。", "🌆 挥挥手说晚安"],
+      ["Underneath the moon.", "在月亮下面。", "🌙 双手在头顶比个大月亮"],
+      ["Blow a kiss!", "送个飞吻！", "😘 手放嘴边吹出去"]
+    ]
+  },
+  {
+    id:"ten-in-the-bed", cat:"daily", emoji:"🛏️",
+    title:"Ten in the Bed", cn:"床上十个宝",
+    tip:"睡前玩最合适：说 Roll over 就一起往一边滚，每掉下去一个就倒数，最后剩一个时说 I'm lonely，抱抱宝宝。",
+    cmds:[
+      ["Ten in the bed.", "床上有十个。", "🖐️🖐️ 伸出十根手指"],
+      ["Roll over, roll over!", "翻个身，翻个身！", "🔄 双手绕圈，身体左右滚"],
+      ["One fell out.", "一个掉下去了。", "🤸 假装滚下床"],
+      ["Count down: nine, eight, seven...", "倒数：九、八、七……", "🧮 一根根收起手指"],
+      ["I'm lonely.", "我好孤单呀。", "🥺 抱着自己撅起嘴"]
+    ]
+  },
+  {
+    id:"more-we-get-together", cat:"daily", emoji:"🤝",
+    title:"The More We Get Together", cn:"我们在一起越玩越开心",
+    tip:"适合一家人或小朋友聚会时玩，重点是肢体接触：拉手、拥抱、互相指一指。",
+    cmds:[
+      ["The more we get together.", "我们在一起的时光越多。", "🤝 和宝宝手拉手"],
+      ["Together, together.", "在一起，在一起。", "🔄 拉着手轻轻左右摇"],
+      ["Your friends are my friends.", "你的朋友就是我的朋友。", "👉 指指对方，再指指自己"],
+      ["My friends are your friends.", "我的朋友也是你的朋友。", "👈 反过来再指一次"],
+      ["The happier we'll be.", "我们就越快乐。", "😄 一起大笑摇摆"],
+      ["Give a big hug!", "来个大大的拥抱！", "🤗 紧紧抱一下（亲子加项）"]
+    ]
+  },
+  {
+    id:"good-morning-rooster", cat:"daily", emoji:"🐓",
+    title:"Good Morning, Mr. Rooster", cn:"早上好，公鸡先生",
+    tip:"早上叫醒宝宝时用。拉开窗帘、伸个懒腰，最后一起学公鸡打鸣，起床气瞬间没了。",
+    cmds:[
+      ["Good morning!", "早上好！", "☀️ 挥挥手，笑着说"],
+      ["Good morning, Mr. Rooster.", "早上好，公鸡先生。", "🐓 手放头顶当鸡冠"],
+      ["Wake up!", "醒醒，起床啦！", "🌞 伸个大懒腰"],
+      ["Cock-a-doodle-doo!", "喔喔喔——！", "🐓 仰头打鸣，越响亮越好"],
+      ["Stretch your arms.", "伸伸胳膊。", "🙆 双臂向上伸展"]
+    ]
+  },
+
+  /* ---------------- 数字颜色 ---------------- */
+  {
+    id:"count-and-move", cat:"concept", emoji:"🔢",
+    title:"Count And Move", cn:"一边数一边动",
+    tip:"数数时配合动作：拍手、跺脚、跳。先从 1 数到 10，熟练后再挑战 1 到 20。",
+    cmds:[
+      ["Count to twenty: 1, 2, 3 ... 20!", "数到二十！", "🔢 每数一个数拍一下手"],
+      ["March, march, march!", "齐步走，齐步走！", "🥁 原地踏步，膝盖抬高"],
+      ["Jump ten times!", "跳十下！", "🦘 边跳边大声数 1–10"],
+      ["Hop ten times!", "单脚跳十下！", "🐰 单脚跳，边跳边数"],
+      ["Count backwards: 10, 9, 8 ... 1!", "倒着数：十、九、八……一！", "⏪ 从十倒数到一"]
+    ]
+  },
+  {
+    id:"shape-song", cat:"concept", emoji:"🔷",
+    title:"The Shape Song #1", cn:"形状歌",
+    tip:"用手指或手臂「变」出形状；熟练后在家里找一找：圆形的盘子、方形的盒子、心形的靠垫。",
+    cmds:[
+      ["Can you make a circle?", "你能变出一个圆吗？", "⭕ 双手在头顶画一个大圆"],
+      ["Can you make a diamond?", "你能变出一个菱形吗？", "💠 两手拇指和食指相碰，比出菱形"],
+      ["Can you make a square?", "你能变出一个正方形吗？", "⬜ 双手比出方框"],
+      ["Can you make a heart?", "你能变出一颗心吗？", "❤️ 双手在胸前比心"],
+      ["Can you find a circle?", "你能找到圆形吗？", "🔍 在房间里找一找圆的东西"],
+      ["Can you find a square?", "你能找到正方形吗？", "🔍 找一找方形的东西"]
+    ]
+  },
+  {
+    id:"i-see-something-blue", cat:"concept", emoji:"🔵",
+    title:"I See Something Blue", cn:"我看到蓝色的东西",
+    tip:"在房间里寻宝！说到 Find something blue! 就拉着宝宝跑去指一样蓝色的东西，再换下一个颜色。",
+    cmds:[
+      ["Look around the room.", "看看房间四周。", "👀 手搭凉棚四处张望"],
+      ["I see something blue.", "我看到蓝色的东西。", "👆 指向蓝色物品"],
+      ["Find something blue!", "去找蓝色的东西！", "🔵 快去找一样蓝色的东西"],
+      ["Find something yellow!", "去找黄色的东西！", "🟡 快去找黄色"],
+      ["Find something red!", "去找红色的东西！", "🔴 快去找红色"],
+      ["Find something purple!", "去找紫色的东西！", "🟣 快去找紫色"],
+      ["Colors everywhere!", "到处都是颜色！", "🌈 张开双臂转一圈"]
+    ]
+  },
+  {
+    id:"bingo", cat:"concept", emoji:"🐕",
+    title:"BINGO", cn:"宾果",
+    tip:"经典的「拍手替换字母」歌：每轮拍的动作不一样（拍手→拍腿→拍肚子→拍头→跳），最后完整拼出 B-I-N-G-O。",
+    cmds:[
+      ["Clap!", "拍手！", "👏 拍拍手"],
+      ["Pat your legs.", "拍拍腿。", "🦵 拍大腿"],
+      ["Pat your tummy.", "拍拍肚子。", "🫃 拍拍小肚子"],
+      ["Pat your head.", "拍拍头。", "🙂 拍拍头顶"],
+      ["Jump!", "跳！", "🦘 向上跳一下"],
+      ["B-I-N-G-O!", "B-I-N-G-O！", "🔤 每念一个字母拍一下手"]
+    ]
+  },
+
+  /* ---------------- 节日主题 ---------------- */
+  {
+    id:"five-little-pumpkins", cat:"season", emoji:"🎃",
+    title:"Five Little Pumpkins", cn:"五个小南瓜",
+    tip:"万圣节情绪歌：一个开心、一个生气、一个困、一个难过、一个大笑。边数手指边做表情，顺便认识情绪。",
+    cmds:[
+      ["One little pumpkin, happy!", "一个小南瓜，笑眯眯。", "🎃 伸出 1 根手指 + 大笑脸"],
+      ["Two little pumpkins, grumpy!", "两个小南瓜，气鼓鼓。", "🎃 伸出 2 根手指 + 撅嘴皱眉"],
+      ["Three little pumpkins, sleepy!", "三个小南瓜，困兮兮。", "🎃 伸出 3 根手指 + 打哈欠"],
+      ["Four little pumpkins, sad!", "四个小南瓜，哭鼻子。", "🎃 伸出 4 根手指 + 假装抹眼泪"],
+      ["Five little pumpkins, laughing!", "五个小南瓜，笑哈哈。", "🎃 伸出 5 根手指 + 捧腹大笑"],
+      ["Five little pumpkins playing!", "五个小南瓜一起玩！", "🎉 拍手转圈"]
+    ]
+  },
+  {
+    id:"jingle-bells", cat:"season", emoji:"🔔",
+    title:"Jingle Bells", cn:"铃儿响叮当",
+    tip:"圣诞节玩：假装抓着缰绳驾雪橇，Jingle 时摇摇小手铃（没有铃就摇手），laughing 时一起哈哈大笑。",
+    cmds:[
+      ["Jingle bells, jingle bells!", "铃儿响叮当！", "🔔 双手握拳当铃铛，摇一摇"],
+      ["Jingle all the way!", "一路响叮当！", "🛷 左右摇摆，像坐雪橇"],
+      ["Dashing through the snow.", "冲过雪地。", "🐴 双手拍腿，像小马快跑"],
+      ["One-horse open sleigh.", "一匹马拉的雪橇。", "🛷 双手拉缰绳，身体前倾"],
+      ["Laughing all the way!", "一路笑哈哈！", "😂 哈哈笑出声"],
+      ["Ring your bells!", "摇响你的铃铛！", "🔔 跳起来摇手（亲子加项）"]
+    ]
+  }
+];
+
+/* =========================================================
+   工具函数
+   ========================================================= */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+function hl(text, q){
+  const safe = esc(text);
+  if(!q) return safe;
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig");
+  return safe.replace(re, m => "<mark>" + m + "</mark>");
+}
+
+const store = {
+  get(k, d){
+    try{
+      const raw = localStorage.getItem("sss-tpr-" + k);
+      return raw === null ? d : JSON.parse(raw);
+    }catch(e){ return d; }
+  },
+  set(k, v){
+    try{ localStorage.setItem("sss-tpr-" + k, JSON.stringify(v)); }catch(e){}
+  }
+};
+
+/* =========================================================
+   状态
+   ========================================================= */
+const RATES = [0.7, 0.9, 1.1];
+const savedRate = store.get("rate", 0.9);
+const state = {
+  cat: "all",
+  query: "",
+  rate: RATES.includes(savedRate) ? savedRate : 0.9
+};
+
+/* =========================================================
+   发音引擎：在线英语语音 → 备用在线源 → 系统语音合成
+   ========================================================= */
+const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+const synth = canSpeak ? window.speechSynthesis : null;
+const audioEl = typeof Audio !== "undefined" ? new Audio() : null;
+if(audioEl){
+  audioEl.preload = "auto";
+  try{
+    audioEl.preservesPitch = true;
+    audioEl.webkitPreservesPitch = true;
+    audioEl.mozPreservesPitch = true;
+  }catch(e){}
+}
+let voices = [];
+let audioAbort = null;
+
+function scoreVoice(v){
+  let s = 0;
+  const n = (v.name || "").toLowerCase();
+  const l = (v.lang || "").toLowerCase();
+  if(l.indexOf("en-us") === 0) s += 20;
+  else if(l.indexOf("en-gb") === 0) s += 14;
+  else if(l.indexOf("en-au") === 0) s += 8;
+  else s += 4;
+  if(/natural|neural/.test(n)) s += 18;
+  if(/google us english/.test(n)) s += 16;
+  if(/google uk english female/.test(n)) s += 10;
+  if(/aria|jenny|ava|emma|ana|sonia|libby|michelle|andrew|brian|guy/.test(n)) s += 9;
+  if(/samantha|alex|karen|moira|tessa|allison|daniel/.test(n)) s += 7;
+  if(/zira|david|mark|hazel|george/.test(n)) s += 3;
+  if(/compact|espeak|festival/.test(n)) s -= 12;
+  if(v.localService) s += 2;
+  return s;
+}
+
+function loadVoices(){
+  if(!canSpeak) return;
+  const all = synth.getVoices() || [];
+  voices = all.filter(v => /^en([-_]|$)/i.test(v.lang || ""));
+  voices.sort((a, b) => scoreVoice(b) - scoreVoice(a) || String(a.name).localeCompare(String(b.name)));
+}
+
+function pickVoice(){
+  return voices[0] || null;
+}
+
+function stopAudio(){
+  if(audioAbort){
+    const ab = audioAbort;
+    audioAbort = null;
+    ab();
+  }else if(audioEl){
+    try{ audioEl.pause(); }catch(e){}
+  }
+}
+
+/* 用 <audio> 播放在线音频，播完 resolve(true)，失败/超时/被中止 resolve(false) */
+function playAudioUrl(url, maxMs){
+  return new Promise(resolve => {
+    if(!audioEl){ resolve(false); return; }
+    if(typeof navigator !== "undefined" && navigator.onLine === false){ resolve(false); return; }
+    let settled = false, started = false;
+    let loadTimer = null, maxTimer = null;
+
+    function cleanup(){
+      clearTimeout(loadTimer);
+      clearTimeout(maxTimer);
+      audioEl.removeEventListener("ended", onEnded);
+      audioEl.removeEventListener("error", onError);
+      audioEl.removeEventListener("playing", onPlaying);
+      if(audioAbort === abort) audioAbort = null;
+    }
+    function finish(ok){
+      if(settled) return;
+      settled = true;
+      cleanup();
+      resolve(ok);
+    }
+    function abort(){
+      try{ audioEl.pause(); }catch(e){}
+      finish(false);
+    }
+    function onEnded(){ finish(true); }
+    function onError(){ finish(false); }
+    function onPlaying(){
+      started = true;
+      clearTimeout(loadTimer);
+      clearTimeout(maxTimer);
+      maxTimer = setTimeout(() => {
+        if(!settled){
+          try{ audioEl.pause(); }catch(e){}
+          finish(false);
+        }
+      }, maxMs);
+    }
+
+    audioAbort = abort;
+    try{ audioEl.pause(); }catch(e){}
+    audioEl.addEventListener("ended", onEnded);
+    audioEl.addEventListener("error", onError);
+    audioEl.addEventListener("playing", onPlaying);
+    try{
+      audioEl.src = url;
+      audioEl.playbackRate = state.rate;
+    }catch(e){ finish(false); return; }
+
+    loadTimer = setTimeout(() => {
+      if(!started){
+        try{ audioEl.pause(); }catch(e){}
+        finish(false);
+      }
+    }, 4500);
+
+    let p = null;
+    try{ p = audioEl.play(); }catch(e){ finish(false); return; }
+    if(p && typeof p.then === "function"){
+      p.then(function(){}).catch(function(){ finish(false); });
+    }
+  });
+}
+
+/* 依次尝试的在线发音源：百度 TTS → 有道词典发音（短词更自然） */
+function onlineUrls(text){
+  const q = encodeURIComponent(text);
+  return [
+    "https://fanyi.baidu.com/gettts?lan=en&text=" + q + "&spd=3&source=web",
+    "https://dict.youdao.com/dictvoice?audio=" + q + "&type=2"
+  ];
+}
+
+async function playOnline(text, token){
+  const alive = () => token === undefined || token === seqToken;
+  const maxMs = Math.max(9000, text.length * 180 + 5000);
+  const urls = onlineUrls(text);
+  for(let i = 0; i < urls.length; i++){
+    if(!alive()) return false;
+    const ok = await playAudioUrl(urls[i], maxMs);
+    if(ok) return true;
+    if(!alive()) return false;
+  }
+  return false;
+}
+
+async function speakTTS(text){
+  if(!canSpeak) return;
+  try{
+    if(synth.speaking || synth.pending || synth.paused){
+      synth.cancel();
+      await sleep(80);
+    }
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice();
+    if(v){ u.voice = v; u.lang = v.lang; }
+    else{ u.lang = "en-US"; }
+    u.rate = state.rate;
+    u.pitch = 1.04;
+    await new Promise(resolve => {
+      let done = false;
+      const finish = () => { if(done) return; done = true; clearTimeout(timer); resolve(); };
+      u.onend = finish;
+      u.onerror = finish;
+      const timer = setTimeout(finish, Math.max(3500, text.length * 140 + 2500));
+      try{ synth.speak(u); }catch(e){ finish(); }
+    });
+  }catch(e){}
+}
+
+/* 返回："online" | "tts" | "tts-no-en" | "aborted" | "fail" */
+async function speak(text, token){
+  const alive = () => token === undefined || token === seqToken;
+  const ok = await playOnline(text, token);
+  if(!alive()) return "aborted";
+  if(ok) return "online";
+  if(canSpeak){
+    const hasEn = voices.length > 0;
+    await speakTTS(text);
+    return alive() ? (hasEn ? "tts" : "tts-no-en") : "aborted";
+  }
+  return "fail";
+}
+
+function reportSpeakResult(status){
+  if(status === "fail"){
+    toast("朗读失败：请检查网络连接，或换用 Chrome / Edge / Safari 浏览器", 3600);
+  }else if(status === "tts-no-en"){
+    toast("在线发音加载失败，已改用系统默认语音；联网后发音会更标准", 3400);
+  }
+}
+
+/* =========================================================
+   播放控制
+   ========================================================= */
+let seqToken = 0;
+let seq = null; // { songId }
+let toastTimer = null;
+
+function toast(msg, ms){
+  const el = $("#toast");
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), ms || 2600);
+}
+
+function setPlayBtn(btn, playing){
+  const card = btn.closest(".card");
+  const n = card ? card.querySelectorAll(".cmd").length : 0;
+  btn.classList.toggle("on", playing);
+  btn.innerHTML = playing
+    ? '<span class="pa-ico">⏹</span> 停止连播'
+    : '<span class="pa-ico">▶</span> 整首连播 <em>' + n + " 条</em>";
+}
+
+function resetPlayBtns(){
+  $$(".play-all").forEach(btn => {
+    if(btn.classList.contains("on") || btn.dataset.playing === "1"){
+      btn.dataset.playing = "";
+      setPlayBtn(btn, false);
+    }
+  });
+}
+
+function stopEverything(){
+  seqToken++;
+  seq = null;
+  stopAudio();
+  if(canSpeak){
+    try{ synth.cancel(); }catch(e){}
+  }
+  $$(".cmd.speaking").forEach(el => el.classList.remove("speaking"));
+  resetPlayBtns();
+}
+
+async function onCmdClick(el){
+  stopEverything();
+  const token = seqToken;
+  el.classList.add("speaking");
+  const status = await speak(el.dataset.en, token);
+  if(token === seqToken) el.classList.remove("speaking");
+  reportSpeakResult(status);
+}
+
+async function onPlayAll(btn){
+  const card = btn.closest(".card");
+  if(!card) return;
+  const songId = card.dataset.song;
+  if(seq && seq.songId === songId){
+    stopEverything();
+    return;
+  }
+  stopEverything();
+  const token = seqToken;
+  seq = { songId: songId };
+  btn.dataset.playing = "1";
+  setPlayBtn(btn, true);
+  const els = $$(".cmd", card);
+  for(const el of els){
+    if(token !== seqToken) return;
+    el.classList.add("speaking");
+    const status = await speak(el.dataset.en, token);
+    if(token !== seqToken) return;
+    el.classList.remove("speaking");
+    if(status === "aborted") return;
+    if(status === "tts-no-en") reportSpeakResult(status);
+    if(status === "fail"){
+      reportSpeakResult(status);
+      break;
+    }
+    await sleep(620);
+  }
+  if(token === seqToken){
+    seq = null;
+    btn.dataset.playing = "";
+    setPlayBtn(btn, false);
+  }
+}
+
+let lastPickId = null;
+function randomPick(){
+  const els = $$("#songs .cmd");
+  if(!els.length){
+    toast("没有可以抽取的指令，先清除筛选吧");
+    return;
+  }
+  stopEverything();
+  let el = els[Math.floor(Math.random() * els.length)];
+  if(els.length > 1){
+    let tries = 0;
+    while(el.dataset.id === lastPickId && tries < 5){
+      el = els[Math.floor(Math.random() * els.length)];
+      tries++;
+    }
+  }
+  lastPickId = el.dataset.id;
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  el.classList.remove("flash");
+  void el.offsetWidth;
+  el.classList.add("flash");
+  setTimeout(() => el.classList.remove("flash"), 1400);
+  const token = seqToken;
+  el.classList.add("speaking");
+  speak(el.dataset.en, token).then(status => {
+    if(token === seqToken) el.classList.remove("speaking");
+    reportSpeakResult(status);
+  });
+}
+
+/* =========================================================
+   渲染
+   ========================================================= */
+function cmdHTML(song, i, c, q){
+  const id = song.id + ":" + i;
+  return '<button class="cmd" type="button" data-id="' + id + '" data-en="' + esc(c[0]) + '" aria-label="朗读：' + esc(c[0]) + '">' +
+    '<span class="play-ico" aria-hidden="true">▶</span>' +
+    '<span class="cmd-body">' +
+      '<span class="en" lang="en">' + hl(c[0], q) + "</span>" +
+      '<span class="sub"><span class="cn">' + hl(c[1], q) + '</span><span class="act">' + hl(c[2], q) + "</span></span>" +
+    "</span>" +
+  "</button>";
+}
+
+function cardHTML(item, q){
+  const s = item.song;
+  const cat = CATMAP[s.cat];
+  const kw = encodeURIComponent("Super Simple Songs " + s.title);
+  return '<article class="card" data-song="' + s.id + '" style="--c:' + cat.color + ";--cs:" + cat.soft + '">' +
+    '<header class="card-head">' +
+      '<div class="card-top">' +
+        '<div class="emoji" aria-hidden="true">' + s.emoji + "</div>" +
+        '<div class="titles">' +
+          '<h3 class="title" lang="en">' + hl(s.title, q) + "</h3>" +
+          '<p class="cn-title">' + hl(s.cn, q) + "</p>" +
+        "</div>" +
+      "</div>" +
+      '<div class="card-tools">' +
+        '<span class="badge">' + cat.icon + " " + cat.name + "</span>" +
+        '<span class="links">' +
+          '<a href="https://search.bilibili.com/all?keyword=' + kw + '" target="_blank" rel="noopener noreferrer" title="在 B 站搜索这首歌">📺 B站</a>' +
+          '<a href="https://www.youtube.com/results?search_query=' + kw + '" target="_blank" rel="noopener noreferrer" title="在 YouTube 搜索这首歌">▶ YouTube</a>' +
+        "</span>" +
+      "</div>" +
+      (s.tip ? '<p class="tip">💬 ' + esc(s.tip) + "</p>" : "") +
+      '<button class="play-all" type="button" data-song="' + s.id + '"><span class="pa-ico">▶</span> 整首连播 <em>' + item.cmds.length + " 条</em></button>" +
+    "</header>" +
+    '<div class="cmds">' + item.cmds.map(function(x){ return cmdHTML(s, x.i, x.c, q); }).join("") + "</div>" +
+  "</article>";
+}
+
+function normalizeMatch(text, q){
+  return String(text || "").toLowerCase().indexOf(q) !== -1;
+}
+
+function render(){
+  const q = state.query.trim().toLowerCase();
+  const songsEl = $("#songs");
+  const emptyEl = $("#empty");
+  const showHeaders = state.cat === "all" && !q;
+  let html = "";
+  let totalCmds = 0;
+  let totalSongs = 0;
+
+  const cats = CATS.filter(c => state.cat === "all" || c.id === state.cat);
+  for(const cat of cats){
+    let secHtml = "";
+    let secCount = 0;
+    for(const s of SONGS){
+      if(s.cat !== cat.id) continue;
+      const titleHit = !q || normalizeMatch(s.title, q) || normalizeMatch(s.cn, q) || normalizeMatch(s.tip, q);
+      let cmds = [];
+      if(titleHit){
+        cmds = s.cmds.map((c, i) => ({ c: c, i: i }));
+      }else{
+        cmds = s.cmds.map((c, i) => ({ c: c, i: i })).filter(x =>
+          normalizeMatch(x.c[0], q) || normalizeMatch(x.c[1], q) || normalizeMatch(x.c[2], q)
+        );
+      }
+      if(!cmds.length) continue;
+      secCount += cmds.length;
+      totalSongs++;
+      secHtml += cardHTML({ song: s, cmds: cmds }, q);
+    }
+    if(secCount){
+      if(showHeaders){
+        html += '<h2 class="sec-head" style="--c:' + cat.color + '">' + cat.icon + " " + cat.name + "<span>" + secCount + " 条指令</span></h2>";
+      }
+      html += secHtml;
+      totalCmds += secCount;
+    }
+  }
+
+  songsEl.innerHTML = html;
+  songsEl.hidden = totalCmds === 0;
+  emptyEl.hidden = totalCmds !== 0;
+
+  const info = $("#resultInfo");
+  const resetBtn = $("#resetBtn");
+  if(q || state.cat !== "all"){
+    info.textContent = "找到 " + totalSongs + " 首歌 · " + totalCmds + " 条指令";
+    resetBtn.hidden = false;
+  }else{
+    info.textContent = "共 " + totalSongs + " 首儿歌 · " + totalCmds + " 条指令";
+    resetBtn.hidden = true;
+  }
+
+  // 新卡片里没有任何正在播放的行（播放会被 stopEverything 取消）
+  const activeCmd = $$(".cmd.speaking")[0];
+  if(activeCmd) activeCmd.classList.remove("speaking");
+}
+
+function renderChips(){
+  const counts = { all: 0 };
+  CATS.forEach(c => { counts[c.id] = 0; });
+  SONGS.forEach(s => {
+    const n = s.cmds.length;
+    counts.all += n;
+    counts[s.cat] += n;
+  });
+  const list = [{ id: "all", name: "全部", icon: "🎵" }].concat(CATS);
+  $("#chips").innerHTML = list.map(c =>
+    '<button class="chip' + (state.cat === c.id ? " on" : "") + '" type="button" data-cat="' + c.id + '">' +
+      c.icon + " " + c.name + " <span>" + counts[c.id] + "</span>" +
+    "</button>"
+  ).join("");
+}
+
+function resetFilters(){
+  stopEverything();
+  state.cat = "all";
+  state.query = "";
+  const input = $("#search");
+  if(input) input.value = "";
+  renderChips();
+  render();
+}
+
+/* =========================================================
+   初始化 & 事件
+   ========================================================= */
+function init(){
+  // 统计数字
+  const totalCmds = SONGS.reduce((n, s) => n + s.cmds.length, 0);
+  $("#statSongs").textContent = SONGS.length;
+  $("#statCmds").textContent = totalCmds;
+
+  renderChips();
+  render();
+
+  // 速度按钮
+  $$(".rate button").forEach(btn => {
+    btn.classList.toggle("on", parseFloat(btn.dataset.rate) === state.rate);
+    btn.addEventListener("click", () => {
+      state.rate = parseFloat(btn.dataset.rate);
+      store.set("rate", state.rate);
+      $$(".rate button").forEach(b => b.classList.toggle("on", b === btn));
+      stopEverything();
+    });
+  });
+
+  // 搜索
+  let searchTimer = null;
+  $("#search").addEventListener("input", e => {
+    clearTimeout(searchTimer);
+    const v = e.target.value;
+    searchTimer = setTimeout(() => {
+      stopEverything();
+      state.query = v;
+      render();
+    }, 120);
+  });
+
+  // 分类 chips
+  $("#chips").addEventListener("click", e => {
+    const chip = e.target.closest(".chip");
+    if(!chip) return;
+    stopEverything();
+    state.cat = chip.dataset.cat;
+    renderChips();
+    render();
+  });
+
+  // 重置按钮
+  document.addEventListener("click", e => {
+    if(e.target.closest("[data-reset]")) resetFilters();
+  });
+
+  // 指令点击 / 连播按钮（事件委托）
+  $("#songs").addEventListener("click", e => {
+    const cmdEl = e.target.closest(".cmd");
+    if(cmdEl){ onCmdClick(cmdEl); return; }
+    const pa = e.target.closest(".play-all");
+    if(pa) onPlayAll(pa);
+  });
+
+  // 随机抽一条
+  $("#randomBtn").addEventListener("click", randomPick);
+
+  // 声音
+  // 微信内首次打开的收藏提示（关闭后记住）
+  const wxTip = $("#wxTip");
+  if(wxTip && /MicroMessenger/i.test(navigator.userAgent || "")){
+    if(!store.get("wxtip", 0)) wxTip.classList.add("show");
+    const wxClose = $("#wxTipClose");
+    if(wxClose){
+      wxClose.addEventListener("click", () => {
+        wxTip.classList.remove("show");
+        store.set("wxtip", 1);
+      });
+    }
+  }
+
+  // 系统语音（在线发音失败时的备用）：预加载可用的英文语音
+  if(canSpeak){
+    loadVoices();
+    if(typeof synth.addEventListener === "function"){
+      synth.addEventListener("voiceschanged", loadVoices);
+    }else{
+      synth.onvoiceschanged = loadVoices;
+    }
+    // 部分浏览器首次拿不到 voices，用户第一次触摸时再取一次
+    const warm = () => { if(!voices.length) loadVoices(); };
+    document.addEventListener("pointerdown", warm, { once: true });
+    // 兼容旧内核
+    setTimeout(loadVoices, 300);
+    setTimeout(loadVoices, 1200);
+  }
+
+  $("#testVoice").addEventListener("click", () => {
+    stopEverything();
+    const token = seqToken;
+    const sample = "Hello! Let's play and learn together.";
+    toast("🔊 正在试听：" + sample, 2800);
+    speak(sample, token).then(status => {
+      if(status === "fail" || status === "tts-no-en") reportSpeakResult(status);
+    });
+  });
+
+  window.addEventListener("pagehide", () => {
+    stopAudio();
+    if(canSpeak){ try{ synth.cancel(); }catch(e){} }
+  });
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", init);
+}else{
+  init();
+}
+</script>
+</body>
+</html>

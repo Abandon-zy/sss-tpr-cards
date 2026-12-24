@@ -1,0 +1,17 @@
+{
+  "name": "SSS 儿歌 TPR 点读卡",
+  "short_name": "SSS 点读卡",
+  "description": "36 首 Super Simple Songs 经典儿歌，248 条 TPR 亲子动作指令，点一下就能听英文发音。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9F1",
+  "theme_color": "#FFF9F1",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
